@@ -1,0 +1,333 @@
+<div class="Alu-container">
+    <h1 class="title">Plataforma de Cursos de Arte</h1>
+    <h1 class="title">Alumnos</h1>
+    <nav class="nav-links">
+        <a [routerLink]="['/MenuInicio']">Menu Inicio</a>
+    </nav>
+    <br>
+
+    <!-- para mostrar los Alumnos Totales -->
+    <div class="listaU">
+        <h2>Todos los Alumnos</h2>
+        <button (click)="consultaAlumnosTotales()" style="margin-right: 30px">Listar todos los Alumnos </button>
+        <button (click)="LimpiarLista1()" style="scroll-margin-left: 30px">Limpiar todos los Alumnos</button>
+        <br>
+        <br>
+        <div *ngIf="controlLista1">
+            <h2>{{tituloAlumnoLista}}</h2>
+            <table>
+                <thead>
+                    <th>{{tablaalumnosstotales[0]}}</th>
+                    <th>{{tablaalumnosstotales[1]}}</th>
+                    <th>{{tablaalumnosstotales[2]}}</th>
+                    <th>{{tablaalumnosstotales[3]}}</th>
+                    <th>{{tablaalumnosstotales[4]}}</th>
+                    <th>{{tablaalumnosstotales[5]}}</th>
+                    <th>{{tablaalumnosstotales[6]}}</th>
+                    <th>{{tablaalumnosstotales[7]}}</th>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let alu of AlumnoT">
+                        <th>{{ alu.IdAlumnos }} </th>
+                        <th>{{ alu.tipoDocumento }} </th>
+                        <th>{{ alu.NumDocumento}} </th>
+                        <th>{{ alu.NombreCompleto }} </th>
+                        <th>{{ alu.FechaNacimiento }} </th>
+                        <th>{{ alu.Genero}} </th>
+                        <th>{{ alu.Nacionalidad }} </th>
+                        <th>{{ alu.Discapacidad}} </th>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <br><br>
+
+    <div class="tipo">
+        <h2>Mostramos un Alumno:</h2>
+
+        <form [formGroup]="CBAlumnoAlumno">
+            Alumno
+            <select formControlName="AluAlumnofiltro" (click)="ListarAlumnos()">
+                <option value="value1">Alumno</option>
+                <option *ngFor="let Alu of ListaAlum" [value]="Alu.IdAlumnos">
+                    {{Alu.NombreCompleto}}
+                </option>
+            </select>
+            <br> <br>
+
+            <!--<button type="submit" style="margin-right: 30px" >Listar todos los Catalogos</button>-->
+            <button (click)="ListarAlumnoE()">Muestra el Alumno escogido</button>
+            <button (click)="LimpiarLista2()" style="scroll-margin-left: 30px">Limpiar alumno</button>
+            <br>
+            <div *ngIf="controlLista2">
+                <h2>{{titloAlumTipo}}</h2>
+                <table>
+                    <thead>
+                        <th>{{tablaAlumno[0]}}</th>
+                        <th>{{tablaAlumno[1]}}</th>
+                        <th>{{tablaAlumno[2]}}</th>
+                        <th>{{tablaAlumno[3]}}</th>
+                        <th>{{tablaAlumno[4]}}</th>
+                        <th>{{tablaAlumno[5]}}</th>
+                        <th>{{tablaAlumno[6]}}</th>
+                        <th>{{tablaAlumno[7]}}</th>
+                    </thead>
+
+                    <tbody>
+                        <tr *ngFor="let alu of Alum">
+                            <th>{{ alu.IdAlumnos }} </th>
+                            <th>{{ alu.tipoDocumento }} </th>
+                            <th>{{ alu.NumDocumento}} </th>
+                            <th>{{ alu.NombreCompleto }} </th>
+                            <th>{{ alu.FechaNacimiento }} </th>
+                            <th>{{ alu.Genero}} </th>
+                            <th>{{ alu.Nacionalidad }} </th>
+                            <th>{{ alu.Discapacidad}} </th>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <br>
+
+        </form>
+    </div>
+    <br>
+
+    <div class="creaU">
+
+        <h2>Registrar un Nuevo Alumno</h2>
+
+        <form (ngSubmit)="InsertarNuevoAlumno()" [formGroup]="CrearAlumno">
+
+            Tipo de Documento
+            <label for="CBTipoDoc">
+                <select class="dropdown" formControlName="CBTipoDoc" (click)="ListarTipDoc()">
+                    <option value="value1">Tipos Documento</option>
+                    <option *ngFor="let tidos of tipDoc" [value]="tidos.IdCatalogo">
+                        {{tidos.IdCatalogo}} -
+                        {{tidos.Denominacion}}
+                    </option>
+
+                </select>
+            </label>
+            <br><br>
+
+            <!-- Los otros controles para la captura de los datos del Catalogo -->
+            <span class="spn_lbl">Numero de Documento </span>
+            <label for="textnumDoc">
+                <input type="text" name="CtextnumDoc" id="CtextnumDoc" formControlName="textnumDoc">
+            </label>
+            <br><br>
+
+            <!-- Los otros controles para la captura de los datos del Catalogo -->
+            <span class="spn_lbl">Primer Nombre </span>
+            <label for="textNombre1">
+                <input type="text" name="CtextNombre1" id="CtextNombre1" formControlName="textNombre1">
+            </label>
+            <br><br>
+
+            <!-- Los otros controles para la captura de los datos del Catalogo -->
+            <span class="spn_lbl">Segundo Nombre </span>
+            <label for="textNombre2">
+                <input type="text" name="CtextNombre2" id="CtextNombre2" formControlName="textNombre2">
+            </label>
+            <br><br>
+
+            <!-- Los otros controles para la captura de los datos del Catalogo -->
+            <span class="spn_lbl">Primer Apellido </span>
+            <label for="textApellido1">
+                <input type="text" name="CtextApellido1" id="CtextApellido1" formControlName="textApellido1">
+            </label>
+            <br><br>
+
+            <!-- Los otros controles para la captura de los datos del Catalogo -->
+            <span class="spn_lbl">Segundo Apellido </span>
+            <label for="textApellido2">
+                <input type="text" name="CtextApellido2" id="CtextApellido2" formControlName="textApellido2">
+            </label>
+            <br><br>
+
+            <!-- Los otros controles para la captura de los datos del Catalogo -->
+            <span class="spn_lbl">Fecha de Nacimiento </span>
+            <label for="textFechaNacimiento">
+                <input type="text" name="CtextFechaNacimiento" id="CtextFechaNacimiento"
+                    formControlName="textFechaNacimiento">
+            </label>
+            <br><br>
+
+            Genero
+            <label for="CBGenero">
+                <select class="dropdown" formControlName="CBGenero" (click)="ListarGeneros()">
+                    <option value="value1">Generos</option>
+                    <option *ngFor="let tidos of Generos" [value]="tidos.IdCatalogo">
+                        {{tidos.IdCatalogo}} -
+                        {{tidos.Denominacion}}
+                    </option>
+
+                </select>
+            </label>
+            <br><br>
+
+            Nacionalidad
+            <label for="CBNacionalidad">
+                <select class="dropdown" formControlName="CBNacionalidad" (click)="ListarNacionalidad()">
+                    <option value="value1">Nacionalidades</option>
+                    <option *ngFor="let tidos of Nacionalidad" [value]="tidos.IdCatalogo">
+                        {{tidos.IdCatalogo}} -
+                        {{tidos.Denominacion}}
+                    </option>
+
+                </select>
+            </label>
+            <br><br>
+            Discapacidades
+            <label for="CBDiscapacidad">
+                <select class="dropdown" formControlName="CBDiscapacidad" (click)="ListarDiscapacidad()">
+                    <option value="value1">Discapacidades</option>
+                    <option *ngFor="let tidos of Discapacidad" [value]="tidos.IdCatalogo">
+                        {{tidos.IdCatalogo}} -
+                        {{tidos.Denominacion}}
+                    </option>
+
+                </select>
+            </label>
+            <br><br>
+
+            <button type="submit">Nuevo Alumno</button>
+            <br><br>
+        </form>
+    </div>
+    <br>
+    <div class="editU">
+
+        <h2>Modificar un Alumno</h2>
+
+        <form (ngSubmit)="SelAluEditar()" [formGroup]="ActualizarAlumno">
+
+            <!-- para buscar el catalogo a modificar-->
+            <span class="spn_lbl">Alumno a Editar </span>
+            <label>
+                <select class="dropdown2" formControlName="CBid" (click)="listAluEditar()">
+                    <option value="value1">ALUMNO</option>
+                    <option *ngFor="let caese of AluAlum" [value]="caese.IdAlumnos">
+                        {{caese.IdAlumnos}} -
+                        {{caese.NombreCompleto}}
+                    </option>
+
+                </select>
+            </label>
+            <br><br>
+
+            <button type="submit" (click)="SelAluEditar()">Buscar Alumno a Editar</button>
+
+            <!-- Carga los valores del registro para modificarlos-->
+            <h2>{{titloAlumnoEditar}}</h2>
+
+            <div *ngIf="AluAlumEdi.length">
+                <ng-container *ngIf="AluAlumEdi[0] as cataU">
+                    <!-- campos con [(ngModel)]="cataU.propiedad" -->
+                    Tipo de Documento
+                    <label for="CBTipoDocE">
+                        <select class="dropdown" formControlName="CBTipoDocE" (click)="ListarTipDoc()">
+                            <option value="value1">Tipos Documento</option>
+                            <option *ngFor="let tidos of tipDoc" [value]="tidos.IdCatalogo">
+                                {{tidos.IdCatalogo}} -
+                                {{tidos.Denominacion}}
+                            </option>
+
+                        </select>
+                    </label>
+                    <br><br>
+                    <!-- Los otros controles para la captura de los datos del Catalogo -->
+                    <span class="spn_lbl">Numero de Documento </span>
+                    <label for="textnumDocE">
+                        <input type="text" name="CtextnumDocE" id="CtextnumDocE" formControlName="textnumDocE">
+                    </label>
+                    <br><br>
+
+                    <!-- Los otros controles para la captura de los datos del Catalogo -->
+                    <span class="spn_lbl">Primer Nombre </span>
+                    <label for="textNombre1E">
+                        <input type="text" name="CtextNombre1E" id="CtextNombre1E" formControlName="textNombre1E">
+                    </label>
+                    <br><br>
+
+                    <!-- Los otros controles para la captura de los datos del Catalogo -->
+                    <span class="spn_lbl">Segundo Nombre </span>
+                    <label for="textNombre2E">
+                        <input type="text" name="CtextNombre2E" id="CtextNombre2E" formControlName="textNombre2E">
+                    </label>
+                    <br><br>
+
+                    <!-- Los otros controles para la captura de los datos del Catalogo -->
+                    <span class="spn_lbl">Primer Apellido </span>
+                    <label for="textApellido1E">
+                        <input type="text" name="CtextApellido1E" id="CtextApellido1E" formControlName="textApellido1E">
+                    </label>
+                    <br><br>
+
+                    <!-- Los otros controles para la captura de los datos del Catalogo -->
+                    <span class="spn_lbl">Segundo Apellido </span>
+                    <label for="textApellido2E">
+                        <input type="text" name="CtextApellido2E" id="CtextApellido2E" formControlName="textApellido2E">
+                    </label>
+                    <br><br>
+
+                    <!-- Los otros controles para la captura de los datos del Catalogo -->
+                    <span class="spn_lbl">Fecha de Nacimiento </span>
+                    <label for="textFechaNacimientoE">
+                        <input type="text" name="CtextFechaNacimientoE" id="CtextFechaNacimientoE"
+                            formControlName="textFechaNacimientoE">
+                    </label>
+                    <br><br>
+
+                    Genero
+                    <label for="CBGeneroE">
+                        <select class="dropdown" formControlName="CBGeneroE" (click)="ListarGeneros()">
+                            <option value="value1">Generos</option>
+                            <option *ngFor="let tidos of Generos" [value]="tidos.IdCatalogo">
+                                {{tidos.IdCatalogo}} -
+                                {{tidos.Denominacion}}
+                            </option>
+
+                        </select>
+                    </label>
+                    <br><br>
+
+                    Nacionalidad
+                    <label for="CBNacionalidadE">
+                        <select class="dropdown" formControlName="CBNacionalidadE" (click)="ListarNacionalidad()">
+                            <option value="value1">Nacionalidades</option>
+                            <option *ngFor="let tidos of Nacionalidad" [value]="tidos.IdCatalogo">
+                                {{tidos.IdCatalogo}} -
+                                {{tidos.Denominacion}}
+                            </option>
+
+                        </select>
+                    </label>
+                    <br><br>
+                    Discapacidades
+                    <label for="CBDiscapacidadE">
+                        <select class="dropdown" formControlName="CBDiscapacidadE" (click)="ListarDiscapacidad()">
+                            <option value="value1">Discapacidades</option>
+                            <option *ngFor="let tidos of Discapacidad" [value]="tidos.IdCatalogo">
+                                {{tidos.IdCatalogo}} -
+                                {{tidos.Denominacion}}
+                            </option>
+
+                        </select>
+                    </label>
+                    <br><br>
+                </ng-container>
+            </div>
+            <br><br>
+
+            <button (click)="ModificarAlumno()">Actualizar Registro</button>
+
+            <br><br>
+
+        </form>
+    </div>
+</div>
+<router-outlet />
