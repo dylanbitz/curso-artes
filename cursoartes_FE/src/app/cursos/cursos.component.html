@@ -1,0 +1,265 @@
+<div class="Curso-container">
+    <h1 class="title">Plataforma de Cursos de Arte</h1>
+    <h1 class="title">Cursos</h1>
+    <nav class="nav-links">
+        <a [routerLink]="['/MenuInicio']">Menu Inicio</a>
+    </nav>
+    <br>
+
+    <!-- para mostrar los Cursos Totales -->
+    <div class="listaU">
+        <h2>Todos los Cursos</h2>
+        <button (click)="consultaCursosTotales()" style="margin-right: 30px">Listar todos los Cursos </button>
+        <button (click)="LimpiarLista1()" style="scroll-margin-left: 30px">Limpiar todos los Cursos</button>
+        <br>
+        <br>
+        <div *ngIf="controlLista1">
+            <h2>{{tituloCursoLista}}</h2>
+            <table>
+                <thead>
+                    <th>{{tablacursostotales[0]}}</th>
+                    <th>{{tablacursostotales[1]}}</th>
+                    <th>{{tablacursostotales[2]}}</th>
+                    <th>{{tablacursostotales[3]}}</th>
+                    <th>{{tablacursostotales[4]}}</th>
+                    <th>{{tablacursostotales[5]}}</th>
+                    <th>{{tablacursostotales[6]}}</th>
+                    <th>{{tablacursostotales[7]}}</th>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let curso of CursoT">
+                        <th>{{ curso.IdCursos }} </th>
+                        <th>{{ curso.NombreCurso }} </th>
+                        <th>{{ curso.Descripcion}} </th>
+                        <th>{{ curso.Precio }} </th>
+                        <th>{{ curso.NumerosCupo }} </th>
+                        <th>{{ curso.TipoModalidad}} </th>
+                        <th>{{ curso.AreaCurso }} </th>
+                        <th>{{ curso.TipoNivel}} </th>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <br><br>
+
+    <div class="tipo">
+        <h2>Mostramos un Curso:</h2>
+
+        <form [formGroup]="CBCursoCurso">
+            Curso
+            <select formControlName="CursoCursofiltro" (click)="ListarCursos()">
+                <option value="value1">Curso</option>
+                <option *ngFor="let curso of ListaCurso" [value]="curso.IdCursos">
+                    {{curso.NombreCurso}}
+                </option>
+            </select>
+            <br> <br>
+
+            <button (click)="ListarCursoE()">Muestra el Curso escogido</button>
+            <button (click)="LimpiarLista2()" style="scroll-margin-left: 30px">Limpiar curso</button>
+            <br>
+            <div *ngIf="controlLista2">
+                <h2>{{titloCursoTipo}}</h2>
+                <table>
+                    <thead>
+                        <th>{{tablaCurso[0]}}</th>
+                        <th>{{tablaCurso[1]}}</th>
+                        <th>{{tablaCurso[2]}}</th>
+                        <th>{{tablaCurso[3]}}</th>
+                        <th>{{tablaCurso[4]}}</th>
+                        <th>{{tablaCurso[5]}}</th>
+                        <th>{{tablaCurso[6]}}</th>
+                        <th>{{tablaCurso[7]}}</th>
+                    </thead>
+
+                    <tbody>
+                        <tr *ngFor="let curso of Curso">
+                            <th>{{ curso.IdCursos }} </th>
+                            <th>{{ curso.NombreCurso }} </th>
+                            <th>{{ curso.Descripcion}} </th>
+                            <th>{{ curso.Precio }} </th>
+                            <th>{{ curso.NumerosCupo }} </th>
+                            <th>{{ curso.TipoModalidad}} </th>
+                            <th>{{ curso.AreaCurso }} </th>
+                            <th>{{ curso.TipoNivel}} </th>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <br>
+
+        </form>
+    </div>
+    <br>
+
+    <div class="creaU">
+
+        <h2>Registrar un Nuevo Curso</h2>
+
+        <form (ngSubmit)="InsertarNuevoCurso()" [formGroup]="CrearCurso">
+
+            <!-- Los controles para la captura de los datos del Curso -->
+            <span class="spn_lbl">Nombre del Curso </span>
+            <label for="textNombreCurso">
+                <input type="text" name="CtextNombreCurso" id="CtextNombreCurso" formControlName="textNombreCurso">
+            </label>
+            <br><br>
+
+            <span class="spn_lbl">Descripción </span>
+            <label for="textDescripcion">
+                <textarea name="CtextDescripcion" id="CtextDescripcion" formControlName="textDescripcion" rows="3"></textarea>
+            </label>
+            <br><br>
+
+            <span class="spn_lbl">Precio </span>
+            <label for="textPrecio">
+                <input type="number" name="CtextPrecio" id="CtextPrecio" formControlName="textPrecio">
+            </label>
+            <br><br>
+
+            <span class="spn_lbl">Número de Cupos </span>
+            <label for="textNumerosCupo">
+                <input type="number" name="CtextNumerosCupo" id="CtextNumerosCupo" formControlName="textNumerosCupo">
+            </label>
+            <br><br>
+
+            Tipo de Modalidad
+            <label for="CBTipoModalidad">
+                <select class="dropdown" formControlName="CBTipoModalidad" (click)="ListarTipoModalidad()">
+                    <option value="value1">Tipos de Modalidad</option>
+                    <option *ngFor="let modalidad of TipoModalidad" [value]="modalidad.IdCatalogo">
+                        {{modalidad.IdCatalogo}} -
+                        {{modalidad.Denominacion}}
+                    </option>
+                </select>
+            </label>
+            <br><br>
+
+            Área del Curso
+            <label for="CBAreaCurso">
+                <select class="dropdown" formControlName="CBAreaCurso" (click)="ListarAreaCurso()">
+                    <option value="value1">Áreas de Curso</option>
+                    <option *ngFor="let area of AreaCurso" [value]="area.IdCatalogo">
+                        {{area.IdCatalogo}} -
+                        {{area.Denominacion}}
+                    </option>
+                </select>
+            </label>
+            <br><br>
+
+            Tipo de Nivel
+            <label for="CBTipoNivel">
+                <select class="dropdown" formControlName="CBTipoNivel" (click)="ListarTipoNivel()">
+                    <option value="value1">Tipos de Nivel</option>
+                    <option *ngFor="let nivel of TipoNivel" [value]="nivel.IdCatalogo">
+                        {{nivel.IdCatalogo}} -
+                        {{nivel.Denominacion}}
+                    </option>
+                </select>
+            </label>
+            <br><br>
+
+            <button type="submit">Nuevo Curso</button>
+            <br><br>
+        </form>
+    </div>
+    <br>
+    <div class="editU">
+
+        <h2>Modificar un Curso</h2>
+
+        <form (ngSubmit)="SelCursoEditar()" [formGroup]="ActualizarCurso">
+
+            <!-- para buscar el curso a modificar-->
+            <span class="spn_lbl">Curso a Editar </span>
+            <label>
+                <select class="dropdown2" formControlName="CBid" (click)="listCursoEditar()">
+                    <option value="value1">CURSO</option>
+                    <option *ngFor="let curso of CurCurso" [value]="curso.IdCursos">
+                        {{curso.IdCursos}} -
+                        {{curso.NombreCurso}}
+                    </option>
+                </select>
+            </label>
+            <br><br>
+
+            <button type="submit" (click)="SelCursoEditar()">Buscar Curso a Editar</button>
+
+            <!-- Carga los valores del registro para modificarlos-->
+            <h2>{{titloCursoEditar}}</h2>
+
+            <div *ngIf="CurCursoEdi.length">
+                <ng-container *ngIf="CurCursoEdi[0] as cursoEdit">
+                    
+                    <span class="spn_lbl">Nombre del Curso </span>
+                    <label for="textNombreCursoE">
+                        <input type="text" name="CtextNombreCursoE" id="CtextNombreCursoE" formControlName="textNombreCursoE">
+                    </label>
+                    <br><br>
+
+                    <span class="spn_lbl">Descripción </span>
+                    <label for="textDescripcionE">
+                        <textarea name="CtextDescripcionE" id="CtextDescripcionE" formControlName="textDescripcionE" rows="3"></textarea>
+                    </label>
+                    <br><br>
+
+                    <span class="spn_lbl">Precio </span>
+                    <label for="textPrecioE">
+                        <input type="number" name="CtextPrecioE" id="CtextPrecioE" formControlName="textPrecioE">
+                    </label>
+                    <br><br>
+
+                    <span class="spn_lbl">Número de Cupos </span>
+                    <label for="textNumerosCupoE">
+                        <input type="number" name="CtextNumerosCupoE" id="CtextNumerosCupoE" formControlName="textNumerosCupoE">
+                    </label>
+                    <br><br>
+
+                    Tipo de Modalidad
+                    <label for="CBTipoModalidadE">
+                        <select class="dropdown" formControlName="CBTipoModalidadE" (click)="ListarTipoModalidad()">
+                            <option value="value1">Tipos de Modalidad</option>
+                            <option *ngFor="let modalidad of TipoModalidad" [value]="modalidad.IdCatalogo">
+                                {{modalidad.IdCatalogo}} -
+                                {{modalidad.Denominacion}}
+                            </option>
+                        </select>
+                    </label>
+                    <br><br>
+
+                    Área del Curso
+                    <label for="CBAreaCursoE">
+                        <select class="dropdown" formControlName="CBAreaCursoE" (click)="ListarAreaCurso()">
+                            <option value="value1">Áreas de Curso</option>
+                            <option *ngFor="let area of AreaCurso" [value]="area.IdCatalogo">
+                                {{area.IdCatalogo}} -
+                                {{area.Denominacion}}
+                            </option>
+                        </select>
+                    </label>
+                    <br><br>
+
+                    Tipo de Nivel
+                    <label for="CBTipoNivelE">
+                        <select class="dropdown" formControlName="CBTipoNivelE" (click)="ListarTipoNivel()">
+                            <option value="value1">Tipos de Nivel</option>
+                            <option *ngFor="let nivel of TipoNivel" [value]="nivel.IdCatalogo">
+                                {{nivel.IdCatalogo}} -
+                                {{nivel.Denominacion}}
+                            </option>
+                        </select>
+                    </label>
+                    <br><br>
+                </ng-container>
+            </div>
+            <br><br>
+
+            <button (click)="ModificarCurso()">Actualizar Registro</button>
+
+            <br><br>
+
+        </form>
+    </div>
+</div>
+<router-outlet />
